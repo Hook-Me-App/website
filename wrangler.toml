@@ -1,0 +1,4 @@
+# Cloudflare Pages config (used by wrangler CLI + Pages Functions)
+name = "hookme-site"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-08-08"
