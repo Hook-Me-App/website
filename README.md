@@ -4,7 +4,10 @@ Marketing site for [hookmeapp.com](https://hookmeapp.com) — a local services m
 launching in Chicago, built around **payment-verified reviews** rather than paid placement.
 
 **Stack:** Vite 8 · TypeScript · Three.js (vanilla, no frameworks) → static build →
-Cloudflare Pages.
+Cloudflare Pages. Art direction: *"The Workshop, photographed"* — one WebGL
+stage for the hero tableau (soft-lacquer tools + verified-seal finale) and a
+seal reprise at the waitlist; the rest of the page is editorial DOM. All 3D
+objects are procedural (no external model assets).
 
 ## Quick start
 
@@ -17,6 +20,8 @@ npm run preview    # preview the production build
 
 ## Site content
 
+- `public/badge.png` — the verified-seal emblem artwork (brand asset), struck onto the
+  3D coin in the hero finale and the waitlist reprise.
 - `docs/content-plan.md` — what goes on the site, section by section, with drafted copy
   and `[WIKI]` flags for claims to verify against the product wiki
   (wiki.platformtoolsmith.com — Google SSO protected).

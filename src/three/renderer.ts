@@ -1,10 +1,10 @@
 // Renderer + composer + color pipeline + adaptive quality.
+// Bloom was removed: the scene is LDR and the pass blanked the hero render
+// when the loaded models were added (see git history). Finishing pass only.
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { TIERS, LIGHTING, POST, type Tier } from "../constants";
 import { createFinishingPass } from "./post";
 
@@ -13,9 +13,7 @@ export interface RendererHandle {
   /** render via composer (always — finishing pass runs on every tier) */
   render: (scene: THREE.Scene, camera: THREE.Camera, time: number) => void;
   resize: () => void;
-  /** 0 removes page bloom without rebuilding the composer. */
-  setBloomWeight: (weight: number) => void;
-  /** adaptive-quality steps, in order: bloom off → render scale down */
+  /** adaptive-quality step: render scale down */
   stepDown: () => boolean; // false when nothing left to shed
   dispose: () => void;
 }
@@ -59,9 +57,6 @@ export function createRenderer(canvas: HTMLCanvasElement, tier: Tier): RendererH
   const composer = new EffectComposer(renderer, target);
 
   let renderPass: RenderPass | null = null;
-  let bloomPass: UnrealBloomPass | null = null;
-  let bloomWeight = 1;
-  let bloomDropped = !t.bloom;
   const finishingPass = createFinishingPass();
 
   const buildChain = (scene: THREE.Scene, camera: THREE.Camera) => {
@@ -70,15 +65,6 @@ export function createRenderer(canvas: HTMLCanvasElement, tier: Tier): RendererH
     renderPass = new RenderPass(scene, camera);
     renderPass.clearAlpha = 0;
     composer.addPass(renderPass);
-    bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(window.innerWidth, window.innerHeight),
-      POST.bloom.strength,
-      POST.bloom.radius,
-      POST.bloom.threshold,
-    );
-    bloomPass.strength = POST.bloom.strength * bloomWeight;
-    bloomPass.enabled = t.bloom && !bloomDropped && bloomWeight > 0.001;
-    composer.addPass(bloomPass);
     composer.addPass(finishingPass); // grain + vignette in linear space
     composer.addPass(new OutputPass()); // MUST stay last: tone mapping + sRGB
   };
@@ -100,20 +86,8 @@ export function createRenderer(canvas: HTMLCanvasElement, tier: Tier): RendererH
     },
     resize() {
       applySize();
-      bloomPass?.resolution.set(window.innerWidth, window.innerHeight);
-    },
-    setBloomWeight(weight) {
-      bloomWeight = THREE.MathUtils.clamp(weight, 0, 1);
-      if (!bloomPass) return;
-      bloomPass.strength = POST.bloom.strength * bloomWeight;
-      bloomPass.enabled = t.bloom && !bloomDropped && bloomWeight > 0.001;
     },
     stepDown() {
-      if (!bloomDropped && t.bloom) {
-        bloomDropped = true;
-        if (bloomPass) bloomPass.enabled = false;
-        return true;
-      }
       if (scale > 0.85) {
         scale = 0.85;
         applySize();
@@ -131,6 +105,3 @@ export function createRenderer(canvas: HTMLCanvasElement, tier: Tier): RendererH
   applySize();
   return handle;
 }
-
-// re-export so scene.ts doesn't need to know the pass type
-export type { ShaderPass };

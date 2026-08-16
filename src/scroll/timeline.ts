@@ -1,4 +1,5 @@
-// One shared scroll playhead for the hero and the complete page-level 3D story.
+// Hero scroll playhead: one scrubbed timeline driving the tableau → seal
+// narrative. The rest of the page has no WebGL choreography.
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MOTION } from "../constants";
@@ -10,28 +11,24 @@ export interface ChoreographyTimelineOptions {
   track: HTMLElement;
   heroContent: HTMLElement;
   scrollHint: HTMLElement | null;
+  finale: HTMLElement | null;
+  waitlist: HTMLElement | null;
   onHeroProgress: (p: number) => void;
-  onPageProgress: (p: number) => void;
-  onRefresh: () => void;
+  onReprise: (t: number) => void;
   reducedMotion: boolean;
-  /** Debug: freeze hero (?p=.8) or the full page (?page=.6). */
+  /** Debug: freeze the hero at a given progress (?p=.8). */
   debugHeroProgress: number | null;
-  debugPageProgress: number | null;
 }
 
 export interface ChoreographyTimelineHandle {
   dispose: () => void;
 }
 
-function maxScroll(): number {
-  return Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-}
-
 function setDebugCopy(heroContent: HTMLElement, scrollHint: HTMLElement | null, p: number): void {
-  const fade01 = clamp01(p / MOTION.copyFadeEnd);
-  const fade = 1 - fade01;
+  const fade01 = clamp01((p - MOTION.copyFadeStart) / (MOTION.copyFadeEnd - MOTION.copyFadeStart));
+  const fade = 1 - fade01 * fade01;
   heroContent.style.opacity = String(fade);
-  heroContent.style.transform = `translateY(${(-fade01 * 60).toFixed(1)}px)`;
+  heroContent.style.transform = `translateY(${(-fade01 * 48).toFixed(1)}px)`;
   heroContent.style.filter = `blur(${(fade01 * MOTION.copyBlur).toFixed(1)}px)`;
   heroContent.style.visibility = fade <= 0 ? "hidden" : "";
   heroContent.style.pointerEvents = fade <= 0 ? "none" : "";
@@ -39,42 +36,25 @@ function setDebugCopy(heroContent: HTMLElement, scrollHint: HTMLElement | null, 
 }
 
 export function initChoreographyTimeline(opts: ChoreographyTimelineOptions): ChoreographyTimelineHandle {
-  const {
-    track,
-    heroContent,
-    scrollHint,
-    onHeroProgress,
-    onPageProgress,
-    onRefresh,
-    reducedMotion,
-    debugHeroProgress,
-    debugPageProgress,
-  } = opts;
+  const { track, heroContent, scrollHint, finale, waitlist, onHeroProgress, onReprise, reducedMotion, debugHeroProgress } = opts;
 
-  if (debugHeroProgress !== null || debugPageProgress !== null) {
-    const heroP = clamp01(debugHeroProgress ?? 1);
+  if (debugHeroProgress !== null) {
+    const heroP = clamp01(debugHeroProgress);
     onHeroProgress(heroP);
-    onPageProgress(clamp01(debugPageProgress ?? 0));
+    onReprise(0);
     setDebugCopy(heroContent, scrollHint, heroP);
-    onRefresh();
+    if (finale) {
+      const show = heroP >= 0.55;
+      finale.style.opacity = show ? "1" : "0";
+      finale.classList.toggle("show", show);
+    }
     return { dispose() {} };
   }
 
   if (reducedMotion) {
     onHeroProgress(0);
-    const update = () => onPageProgress(clamp01(window.scrollY / maxScroll()));
-    let disposed = false;
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    document.fonts.ready.then(() => !disposed && onRefresh()).catch(() => undefined);
-    return {
-      dispose() {
-        disposed = true;
-        window.removeEventListener("scroll", update);
-        window.removeEventListener("resize", update);
-      },
-    };
+    onReprise(0);
+    return { dispose() {} };
   }
 
   const heroProxy = { value: 0 };
@@ -93,46 +73,52 @@ export function initChoreographyTimeline(opts: ChoreographyTimelineOptions): Cho
     heroContent,
     {
       autoAlpha: 0,
-      y: -60,
+      y: -48,
       filter: `blur(${MOTION.copyBlur}px)`,
       duration: MOTION.copyFadeEnd,
-      ease: "none",
+      ease: "power2.in",
     },
     0,
   );
   if (scrollHint) heroTl.to(scrollHint, { autoAlpha: 0, duration: 0.12, ease: "none" }, 0);
 
-  const pageProxy = { value: clamp01(window.scrollY / maxScroll()) };
-  const pageTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: document.documentElement,
-      start: "top top",
-      end: () => ScrollTrigger.maxScroll(window),
-      scrub: MOTION.scrubSmoothing,
-      invalidateOnRefresh: true,
-    },
-  });
-  pageTl.to(pageProxy, { value: 1, duration: 1, ease: "none" }, 0);
-  pageTl.eventCallback("onUpdate", () => onPageProgress(pageProxy.value));
+  // The finale lockup: as the seal lands and the check draws, the wordmark
+  // resolves from blur on the left half — cinema end-card.
+  if (finale) {
+    finale.classList.add("show");
+    heroTl.fromTo(
+      finale,
+      { autoAlpha: 0, y: 34, filter: "blur(14px)" },
+      { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power2.out" },
+      0.58,
+    );
+  }
 
-  let disposed = false;
-  ScrollTrigger.addEventListener("refresh", onRefresh);
-  document.fonts.ready
-    .then(() => {
-      if (disposed) return;
-      onRefresh();
-      ScrollTrigger.refresh();
-    })
-    .catch(() => undefined);
+  // Seal reprise: as the waitlist section rises into view, the founding-
+  // neighbor badge scales in docked beside the form.
+  let repriseTl: gsap.core.Tween | null = null;
+  if (waitlist) {
+    const repriseProxy = { value: 0 };
+    repriseTl = gsap.to(repriseProxy, {
+      value: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: waitlist,
+        start: "top 80%",
+        end: "top 30%",
+        scrub: MOTION.scrubSmoothing,
+        invalidateOnRefresh: true,
+      },
+      onUpdate: () => onReprise(repriseProxy.value),
+    });
+  }
 
   return {
     dispose() {
-      disposed = true;
-      ScrollTrigger.removeEventListener("refresh", onRefresh);
       heroTl.scrollTrigger?.kill();
-      pageTl.scrollTrigger?.kill();
       heroTl.kill();
-      pageTl.kill();
+      repriseTl?.scrollTrigger?.kill();
+      repriseTl?.kill();
     },
   };
 }

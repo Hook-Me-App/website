@@ -1,4 +1,4 @@
-// Post-processing: bloom (tier A) + film grain / vignette finishing pass.
+// Post-processing: film grain / vignette finishing pass.
 import * as THREE from "three";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { POST } from "../constants";

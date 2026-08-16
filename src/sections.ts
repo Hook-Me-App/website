@@ -1,5 +1,5 @@
-// DOM interactions: nav, stats count-up, FAQ accordion, proximity spotlight,
-// and magnetic buttons. Spring-driven, reduced-motion aware.
+// DOM interactions: nav, stats count-up, FAQ accordion, card tilt, magnetic
+// buttons, and enter-reveals. Spring-driven, reduced-motion aware.
 import { Spring, springTo } from "./spring";
 
 const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -110,16 +110,48 @@ export function initFaq(): void {
   }
 }
 
-/** Proximity spotlight: radial gradient follows the cursor inside .spot cards. */
-export function initSpotlight(): void {
-  if (!finePointer) return;
+/** The indigo contrast card leans toward the cursor — a held-object feel. */
+export function initCardTilt(): void {
+  if (!finePointer || reducedMotion) return;
+  const card = document.querySelector<HTMLElement>(".card-hero-card");
+  if (!card) return;
+  const MAX_DEG = 3;
   document.addEventListener("pointermove", (e) => {
-    const card = (e.target as HTMLElement).closest<HTMLElement>(".spot");
-    if (!card) return;
     const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    const inside =
+      e.clientX > rect.left - 80 && e.clientX < rect.right + 80 &&
+      e.clientY > rect.top - 80 && e.clientY < rect.bottom + 80;
+    if (!inside) {
+      card.style.transform = "";
+      return;
+    }
+    const px = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const py = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    card.style.transform =
+      `perspective(900px) rotateX(${(-py * MAX_DEG).toFixed(2)}deg) rotateY(${(px * MAX_DEG).toFixed(2)}deg)`;
   });
+  document.addEventListener("pointerleave", () => (card.style.transform = ""));
+}
+
+/** Footer wordmark + seal caption: reveal when they enter the viewport. */
+export function initEnterReveals(): void {
+  const targets = document.querySelectorAll<HTMLElement>(".footer-wordmark, .seal-caption");
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          (entry.target as HTMLElement).classList.add("in");
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.3 },
+  );
+  targets.forEach((el) => io.observe(el));
 }
 
 /** Magnetic buttons: CTAs gently pull toward the cursor, spring back on leave. */

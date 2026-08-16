@@ -1,5 +1,7 @@
 // HookMeApp marketing site — bootstrap.
 import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/fraunces/wght.css";
+import "@fontsource-variable/fraunces/wonk-italic.css";
 import "lenis/dist/lenis.css";
 import "./style.css";
 
@@ -8,7 +10,7 @@ import type { SceneAnchors, SceneHandle } from "./three/scene";
 import { initMotion } from "./motion";
 import { initChoreographyTimeline } from "./scroll/timeline";
 import { initReveals, initScrollSpy, initSmoothAnchors } from "./scroll";
-import { initNav, initStats, initFaq, initSpotlight, initMagnetic } from "./sections";
+import { initNav, initStats, initFaq, initCardTilt, initEnterReveals, initMagnetic } from "./sections";
 import { initWaitlist } from "./waitlist";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,35 +38,7 @@ const scrollHint = document.querySelector<HTMLElement>(".scroll-hint");
 const start3D = async () => {
   if (!canvas || !track || !heroContent) return;
 
-  const sectionElements = {
-    stats: document.getElementById("stats"),
-    how: document.getElementById("how-it-works"),
-    difference: document.getElementById("differentiator"),
-    categories: document.getElementById("categories"),
-    pros: document.getElementById("for-pros"),
-    safety: document.getElementById("safety"),
-    waitlist: document.getElementById("waitlist"),
-    faq: document.getElementById("faq"),
-    footer: document.getElementById("footer"),
-  };
-  if (Object.values(sectionElements).some((el) => !el)) return;
-
-  const stepDocks: Record<string, HTMLElement> = {};
-  document.querySelectorAll<HTMLElement>("[data-tool-dock]").forEach((el) => {
-    const name = el.dataset.toolDock;
-    if (name) stepDocks[name] = el;
-  });
-  const stations: Record<string, HTMLElement> = {};
-  document.querySelectorAll<HTMLElement>("[data-station-anchor]").forEach((el) => {
-    const name = el.dataset.stationAnchor;
-    if (name) stations[name] = el;
-  });
-  const anchors: SceneAnchors = {
-    heroTrack: track,
-    sections: sectionElements as SceneAnchors["sections"],
-    stepDocks,
-    stations,
-  };
+  const anchors: SceneAnchors = { heroTrack: track, sealDock: document.getElementById("seal-dock") };
 
   let scene: SceneHandle | null = null;
   try {
@@ -82,19 +56,18 @@ const start3D = async () => {
 
   const params = new URLSearchParams(location.search);
   const debugP = params.get("p");
-  const debugPage = params.get("page");
-  if (debugP !== null || debugPage !== null) document.documentElement.classList.add("instant");
+  if (debugP !== null) document.documentElement.classList.add("instant");
 
   const timeline = initChoreographyTimeline({
     track,
     heroContent,
     scrollHint,
+    finale: document.getElementById("hero-finale"),
+    waitlist: document.getElementById("waitlist"),
     onHeroProgress: (p) => scene.setHeroProgress(p),
-    onPageProgress: (p) => scene.setPageProgress(p),
-    onRefresh: () => scene.refreshLayout(),
+    onReprise: (t) => scene.setReprise(t),
     reducedMotion,
     debugHeroProgress: debugP !== null ? parseFloat(debugP) || 0 : null,
-    debugPageProgress: debugPage !== null ? parseFloat(debugPage) || 0 : null,
   });
 
   window.addEventListener(
@@ -106,7 +79,7 @@ const start3D = async () => {
     { once: true },
   );
 
-  // pointer → world hover (proximity scale on tools) + camera parallax
+  // pointer → hover scale on tools + gentle camera drift
   const setPointer = (clientX: number, clientY: number) => {
     scene.setPointer((clientX / window.innerWidth) * 2 - 1, -(clientY / window.innerHeight) * 2 + 1);
   };
@@ -137,6 +110,7 @@ initScrollSpy();
 initSmoothAnchors(reducedMotion, motion.scrollTo);
 initStats();
 initFaq();
-initSpotlight();
+initCardTilt();
+initEnterReveals();
 initMagnetic();
 initWaitlist();

@@ -114,7 +114,7 @@ spacing:
 ## Brand & Style
 This design system balances the structural reliability of a premium financial institution with the approachability of a human-centric social platform. It targets a discerning audience looking for professional services provided by real people.
 
-The style is **Modern Corporate with Editorial Warmth**. It avoids the sterility of pure SaaS by utilizing a tactile paper-like foundation and organic accent colors. The result is a UI that feels established and stable (Deep Indigo) yet remains deeply personal and welcoming (Soft Terracotta). High-quality whitespace and clear typographic hierarchy convey expertise and premium value.
+The style is **Modern Corporate with Editorial Warmth**, expressed on the site as *"The Workshop, photographed"*: warm paper, deep indigo structure, terracotta warmth, and 3D product objects lit like a studio shoot (custom lightformer environment, clearcoat lacquer materials, soft contact shadows). One signature 3D moment (hero tableau → verified-seal finale) plus a meaningful reprise (the founding-neighbor badge at the waitlist); the rest of the page is editorial DOM craft. It avoids the sterility of pure SaaS by utilizing a tactile paper-like foundation and organic accent colors. The result is a UI that feels established and stable (Deep Indigo) yet remains deeply personal and welcoming (Soft Terracotta). High-quality whitespace and clear typographic hierarchy convey expertise and premium value.
 
 ## Colors
 The palette is anchored by **Deep Indigo**, used for primary actions, navigation, and structural elements to instill professional trust. **Soft Terracotta** serves as the human pulse of the system, used sparingly for secondary actions, highlights, and moments of connection.
@@ -122,9 +122,12 @@ The palette is anchored by **Deep Indigo**, used for primary actions, navigation
 The foundation is a warm, off-white **Paper (#FBF8F1)** which reduces eye strain and feels more artisanal than pure white. Surface containers use a slightly more neutral, desaturated tone to create a sophisticated layered effect without appearing "muddy." Use high-contrast Indigo text for readability, and the secondary Terracotta for interactive elements that require a softer, more inviting touch.
 
 ## Typography
-Plus Jakarta Sans is utilized across all levels to maintain a cohesive, modern, and friendly voice. For larger display sizes, we employ a tighter letter-spacing and heavier weights to project confidence.
+The site pairs two faces:
 
-Hierarchy is established through weight shifts rather than just size. Body text remains generous in line height to ensure maximum readability on the warm background. Labels and utility text use a medium weight to stand out against the soft container tones.
+- **Fraunces** (variable, WONK axis on italics) for display headlines, big stat numerals, and step numbers. Editorial, characterful, weight-driven hierarchy (480–580 weights, not 700s).
+- **Plus Jakarta Sans** for UI and body: buttons, nav, forms, lists, labels. Cohesive, modern, friendly.
+
+Italic Fraunces accents (`.accent`) carry the human pulse in headlines — set with `WONK 1` for the wonky editorial signature. For larger display sizes, we employ a tighter letter-spacing; body text remains generous in line height to ensure maximum readability on the warm background. Labels and utility text use a medium weight to stand out against the soft container tones.
 
 ## Layout & Spacing
 The layout follows a **Fluid Grid** with a maximum content width of 1280px to maintain a premium, editorial feel on ultra-wide displays. We utilize an 8px base unit for all rhythmic spacing.

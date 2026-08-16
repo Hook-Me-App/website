@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#05060a" />
+    <meta name="theme-color" content="#fcf9f2" />
     <meta
       name="description"
       content="HookMeApp connects you with local pros backed by payment-verified reviews — every rating comes from a real, completed, paid job. No paid placement. No fake stars. Launching in Chicago."
@@ -76,17 +76,11 @@
     <header class="nav" id="nav">
       <div class="container nav-inner">
         <a class="brand" href="#top" aria-label="HookMeApp home">
-          <svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
-            <defs>
-              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#182442" />
-                <stop offset="1" stop-color="#924a30" />
-              </linearGradient>
-            </defs>
+          <svg class="brand-mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
             <path
               d="M14 34 L28 48 L50 18"
               fill="none"
-              stroke="url(#brandGrad)"
+              stroke="currentColor"
               stroke-width="8"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -122,7 +116,7 @@
       </nav>
     </div>
 
-    <!-- One persistent WebGL stage for the complete page story. -->
+    <!-- One persistent WebGL stage for the hero tableau and seal finale. -->
     <div class="webgl-stage" id="webgl-stage" aria-hidden="true">
       <canvas id="hero-canvas"></canvas>
       <div class="hero-poster" id="hero-poster">
@@ -147,7 +141,7 @@
             <p class="eyebrow reveal" style="--i: 0">Launching in Chicago</p>
             <h1 class="reveal" style="--i: 1">
               Trusted pros in your neighborhood.
-              <span class="grad">Verified by payment, not placement.</span>
+              <em class="accent">Verified by payment, not placement.</em>
             </h1>
             <p class="sub reveal" style="--i: 2">
               HookMeApp connects you with local pros backed by payment-verified reviews — every
@@ -164,6 +158,11 @@
             </ul>
           </div>
 
+          <div class="hero-finale" id="hero-finale" aria-hidden="true">
+            <p class="finale-kicker">Payment-verified reviews</p>
+            <p class="finale-word">HookMeApp<span class="finale-dot">.</span></p>
+          </div>
+
           <div class="scroll-hint" aria-hidden="true">
             <span>scroll</span>
             <i></i>
@@ -173,7 +172,6 @@
 
       <!-- ======================= STATS ======================= -->
       <section class="section stats" id="stats" aria-label="Key numbers">
-        <span class="station-anchor" data-station-anchor="stats" aria-hidden="true"></span>
         <div class="container stats-grid">
           <div class="stat reveal" style="--i: 0">
             <strong><span data-count="100" data-suffix="%">0%</span></strong>
@@ -196,55 +194,45 @@
 
       <!-- ======================= HOW IT WORKS ======================= -->
       <section class="section" id="how-it-works">
-        <div class="how-track">
-          <div class="how-sticky">
-            <div class="container">
-              <div class="section-head reveal">
-                <p class="eyebrow">How it works</p>
-                <h2>From “I need help” to “job done” in four steps</h2>
-              </div>
-              <ol class="steps">
-                <li class="step reveal" style="--i: 0">
-                  <span class="tool-dock" data-tool-dock="hammer" aria-hidden="true"></span>
-                  <span class="step-num">01</span>
-                  <h3>Post what you need</h3>
-                  <p>Describe the job, your budget, and when — or just browse pros by category.</p>
-                </li>
-                <li class="step reveal" style="--i: 1">
-                  <span class="tool-dock" data-tool-dock="level" aria-hidden="true"></span>
-                  <span class="step-num">02</span>
-                  <h3>Compare verified pros</h3>
-                  <p>Payment-verified ratings, completed-job counts, and earned badges — not ads.</p>
-                </li>
-                <li class="step reveal" style="--i: 2">
-                  <span class="tool-dock" data-tool-dock="drill" aria-hidden="true"></span>
-                  <span class="step-num">03</span>
-                  <h3>Book &amp; pay in app</h3>
-                  <p>Your payment is held securely in escrow until the job is done.</p>
-                </li>
-                <li class="step reveal" style="--i: 3">
-                  <span class="tool-dock" data-tool-dock="roller" aria-hidden="true"></span>
-                  <span class="step-num">04</span>
-                  <h3>Review the real outcome</h3>
-                  <p>Only completed, paid jobs can be reviewed. That’s the whole trick.</p>
-                </li>
-              </ol>
-            </div>
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">How it works</p>
+            <h2>From <em class="accent">“I need help”</em> to <em class="accent">“job done”</em> in four steps</h2>
           </div>
+          <ol class="steps">
+            <li class="step reveal" style="--i: 0">
+              <span class="step-num">01</span>
+              <h3>Post what you need</h3>
+              <p>Describe the job, your budget, and when — or just browse pros by category.</p>
+            </li>
+            <li class="step reveal" style="--i: 1">
+              <span class="step-num">02</span>
+              <h3>Compare verified pros</h3>
+              <p>Payment-verified ratings, completed-job counts, and earned badges — not ads.</p>
+            </li>
+            <li class="step reveal" style="--i: 2">
+              <span class="step-num">03</span>
+              <h3>Book &amp; pay in app</h3>
+              <p>Your payment is held securely in escrow until the job is done.</p>
+            </li>
+            <li class="step reveal" style="--i: 3">
+              <span class="step-num">04</span>
+              <h3>Review the real outcome</h3>
+              <p>Only completed, paid jobs can be reviewed. That’s the whole trick.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
-
       <!-- ======================= DIFFERENTIATOR ======================= -->
       <section class="section" id="differentiator">
-        <span class="station-anchor" data-station-anchor="difference" aria-hidden="true"></span>
         <div class="container">
           <div class="section-head reveal">
             <p class="eyebrow">The difference</p>
-            <h2>Paid placement is dead.</h2>
+            <h2>Paid placement is <em class="accent">dead.</em></h2>
           </div>
           <div class="vs-grid">
-            <article class="spot card card-dim reveal" style="--i: 0">
+            <article class="card card-dim reveal" style="--i: 0">
               <h3>Old marketplaces</h3>
               <ul class="cross-list">
                 <li>Reviews you can buy or fake</li>
@@ -253,7 +241,7 @@
                 <li>Five stars that mean nothing</li>
               </ul>
             </article>
-            <article class="spot card card-glow reveal" style="--i: 1">
+            <article class="card card-hero-card reveal" style="--i: 1">
               <h3>HookMeApp</h3>
               <ul class="check-list">
                 <li>Every review tied to a real payment</li>
@@ -268,7 +256,6 @@
 
       <!-- ======================= CATEGORIES ======================= -->
       <section class="section" id="categories">
-        <span class="station-anchor" data-station-anchor="service-a" aria-hidden="true"></span>
         <div class="container">
           <div class="section-head reveal">
             <p class="eyebrow">Categories</p>
@@ -321,11 +308,10 @@
 
       <!-- ======================= FOR PROS ======================= -->
       <section class="section" id="for-pros">
-        <span class="station-anchor" data-station-anchor="service-b" aria-hidden="true"></span>
         <div class="container pros-grid">
           <div class="reveal" style="--i: 0">
             <p class="eyebrow">For pros</p>
-            <h2>Stop paying to be found.<br />Start being trusted.</h2>
+            <h2>Stop paying to be found.<br /><em class="accent">Start being trusted.</em></h2>
             <p class="section-sub">
               On HookMeApp your reputation is built from payment-verified jobs — it can’t be
               bought, and it compounds.
@@ -344,26 +330,29 @@
 
       <!-- ======================= SAFETY ======================= -->
       <section class="section" id="safety">
-        <span class="station-anchor" data-station-anchor="safety" aria-hidden="true"></span>
         <div class="container">
           <div class="section-head reveal">
             <p class="eyebrow">Safety &amp; guarantee</p>
-            <h2>Book a stranger, skip the stranger danger</h2>
+            <h2>Book a stranger, <em class="accent">skip the stranger danger</em></h2>
           </div>
           <div class="cards-grid">
-            <article class="spot card reveal" style="--i: 0">
+            <article class="card reveal" style="--i: 0">
+              <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
               <h3>Escrow payments</h3>
               <p>Funds are held securely and released only when the job is done. No pay-before-work.</p>
             </article>
-            <article class="spot card reveal" style="--i: 1">
+            <article class="card reveal" style="--i: 1">
+              <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
               <h3>$500 job guarantee</h3>
               <p>Every booking is backed by a guarantee. If something goes wrong, we make it right.</p>
             </article>
-            <article class="spot card reveal" style="--i: 2">
+            <article class="card reveal" style="--i: 2">
+              <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
               <h3>Verified pros</h3>
               <p>ID and background verification before a pro can list. Badges shown on every profile.</p>
             </article>
-            <article class="spot card reveal" style="--i: 3">
+            <article class="card reveal" style="--i: 3">
+              <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H8l-4 4V6Z"/><path d="M8 11h8"/></svg>
               <h3>In-app chat</h3>
               <p>Every conversation stays on record, and disputes are mediated by real humans.</p>
             </article>
@@ -373,14 +362,14 @@
 
       <!-- ======================= WAITLIST CTA ======================= -->
       <section class="section cta-section" id="waitlist">
-        <span class="station-anchor" data-station-anchor="waitlist" aria-hidden="true"></span>
-        <div class="container cta-inner reveal">
-          <p class="eyebrow">Launching in Chicago</p>
-          <h2>Your neighborhood first.</h2>
-          <p class="section-sub">
-            Join the waitlist for early access — and a founding-neighbor badge when we open your
-            area.
-          </p>
+        <div class="container cta-grid">
+          <div class="cta-inner reveal">
+            <p class="eyebrow">Launching in Chicago</p>
+            <h2>Your neighborhood <em class="accent">first.</em></h2>
+            <p class="section-sub">
+              Join the waitlist for early access — and a founding-neighbor badge when we open your
+              area.
+            </p>
 
           <form class="waitlist-form" id="waitlist-form" novalidate>
             <div class="field-row">
@@ -436,6 +425,11 @@
             <a href="mailto:admin@hookmeapp.com">admin@hookmeapp.com</a> ·
             <a href="tel:+17738881177">+1 773 888 1177</a>
           </p>
+          </div>
+          <div class="seal-col" aria-hidden="true">
+            <span class="seal-dock" id="seal-dock"></span>
+            <p class="seal-caption">your founding-neighbor badge</p>
+          </div>
         </div>
       </section>
 
@@ -513,7 +507,7 @@
         <div>
           <a class="brand" href="#top" aria-label="HookMeApp home">
             <svg class="brand-mark" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
-              <path d="M14 34 L28 48 L50 18" fill="none" stroke="#fea181" stroke-width="8"
+              <path d="M14 34 L28 48 L50 18" fill="none" stroke="currentColor" stroke-width="8"
                 stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <span class="brand-word">HookMeApp</span>
@@ -543,6 +537,7 @@
       <div class="container footer-bottom">
         <p>© 2026 HookMeApp, Inc. Made in Chicago.</p>
       </div>
+      <div class="footer-wordmark" aria-hidden="true">HookMeApp</div>
     </footer>
 
     <script type="module" src="/src/main.ts"></script>
