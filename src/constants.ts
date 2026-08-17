@@ -88,12 +88,14 @@ export const HERO = {
     hardhat: { pos: [8.6, 3.6, -4], rot: [0.12, -0.7, 0], scale: 0.85 },
   } as Record<string, { pos: readonly number[]; rot: readonly number[]; scale: number }>,
   castMobile: {
-    // Mobile: text owns the top half, tools live in a loose ring around the
-    // lower third — never behind the headline or CTAs.
-    hammer: { pos: [1.3, -3.2, 0.8], rot: [-0.1, 0.5, -0.5], scale: 0.8, bob: 0.7, phase: 0.0 },
-    drill: { pos: [-1.75, -2.0, -0.6], rot: [0.05, -0.3, 0.3], scale: 0.62, bob: 0.6, phase: 1.9 },
-    screwdriver: { pos: [2.6, -1.55, -1.8], rot: [0.04, 0.3, 0.1], scale: 0.55, bob: 0.8, phase: 3.6 },
-    hardhat: { pos: [-2.7, -3.5, -2.4], rot: [0.12, -0.5, 0], scale: 0.65, bob: 0.5, phase: 5.0 },
+    // Mobile portrait window is shifted right by the camera's look-at
+    // (x=0.9): usable world x is ~[-1.4, 3.3] at tool depth. Copy owns the
+    // top 60% of the screen; tools scatter down the freed bottom third,
+    // screwdriver kissing the right edge for depth.
+    hammer: { pos: [1.7, -2.75, 0.4], rot: [-0.1, 0.5, -0.5], scale: 0.92, bob: 0.7, phase: 0.0 },
+    drill: { pos: [-0.7, -1.25, -0.6], rot: [0.05, -0.3, 0.3], scale: 0.7, bob: 0.6, phase: 1.9 },
+    screwdriver: { pos: [2.6, -2.15, -1.4], rot: [0.04, 0.3, 0.1], scale: 0.58, bob: 0.8, phase: 3.6 },
+    hardhat: { pos: [-1.05, -3.1, -2.0], rot: [0.12, -0.5, 0], scale: 0.7, bob: 0.5, phase: 5.0 },
   } as Record<string, { pos: readonly number[]; rot: readonly number[]; scale: number; bob: number; phase: number }>,
   partMobile: {
     hammer: { pos: [3.4, -4.6, -2], rot: [-0.08, 0.8, -0.8], scale: 0.7 },
@@ -122,7 +124,7 @@ export const HERO = {
 export const SEAL = {
   // The seal is the finale hero: it lands center, larger than any tool.
   position: [1.9, 0.55, 1.5] as const, // desktop landing spot (copy has faded)
-  positionMobile: [0, 0.4, 1.2] as const,
+  positionMobile: [0, -1.32, 1.2] as const, // below the centered wordmark
   scale: 1.35,
   scaleMobile: 0.95,
   idleSpin: 0.05, // rad amplitude of the slow idle sway

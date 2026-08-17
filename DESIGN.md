@@ -134,6 +134,10 @@ The layout follows a **Fluid Grid** with a maximum content width of 1280px to ma
 
 On desktop, a 12-column grid is used with 24px gutters. For mobile, the grid collapses to 4 columns with 16px margins. Sections are separated by generous vertical whitespace (lg and xl units) to allow the "Paper" surface to breathe, reinforcing the marketplace's sophisticated positioning.
 
+Mobile hero art direction: the copy stack (eyebrow, headline, sub, two compact CTAs) owns the top ~60% of the viewport; the 3D tools scatter down the freed bottom third inside the camera's shifted portrait window, with the screwdriver kissing the right edge for depth. The hero track is 240vh on mobile (vs 300vh desktop) — same beats, less thumb-miles. At the finale, the seal lands *below* the centered wordmark (desktop: side by side), and the reprise coin docks above the waitlist form at half scale.
+
+The badge artwork (`public/badge.png`) ships with a muted slate field — the blue is desaturated in the file itself (~(67,72,87) where brand indigo is (24,36,66)). On upload the site re-grades it (see `loadBoostedTexture` in `src/three/textures.ts`): a mild global chroma boost plus repainting the dark blue family as brand indigo, luminance-preserving so the emblem stays legible. The coin's enamel face uses low `envMapIntensity` so studio light doesn't wash the printed color. The source file is never touched.
+
 ## Elevation & Depth
 Depth is conveyed through **Tonal Layering** supplemented by **Ambient Shadows**. Instead of harsh drop shadows, we use very soft, multi-layered blurs with a slight indigo tint (e.g., Indigo at 4% opacity) to ground elements.
 

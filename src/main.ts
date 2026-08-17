@@ -43,7 +43,7 @@ const start3D = async () => {
   let scene: SceneHandle | null = null;
   try {
     const mod = await import("./three/scene"); // code-split: three.js loads after first paint
-    scene = mod.initScene(canvas, { reducedMotion, tier: detectTier(), anchors });
+    scene = await mod.initScene(canvas, { reducedMotion, tier: detectTier(), anchors });
   } catch (error) {
     if (import.meta.env.DEV) console.error("HookMeApp WebGL initialization failed", error);
     scene = null;

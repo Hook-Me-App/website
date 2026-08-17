@@ -10,7 +10,7 @@ import { createRenderer, type RendererHandle } from "./renderer";
 import { createStudio, type StudioHandle } from "./studio";
 import { createMaterials, disposeMaterials } from "./materials";
 import { TOOL_BUILDERS, buildSeal } from "./tools";
-import { createContactShadowTexture } from "./textures";
+import { loadBoostedTexture, createContactShadowTexture } from "./textures";
 
 export interface SceneAnchors {
   heroTrack: HTMLElement;
@@ -45,10 +45,10 @@ function smooth01(value: number): number {
   return t * t * (3 - 2 * t);
 }
 
-export function initScene(
+export async function initScene(
   canvas: HTMLCanvasElement,
   opts: { reducedMotion: boolean; tier: Tier; anchors: SceneAnchors },
-): SceneHandle | null {
+): Promise<SceneHandle | null> {
   const rh: RendererHandle | null = createRenderer(canvas, opts.tier);
   if (!rh) return null;
   const tier = TIERS[opts.tier];
@@ -139,19 +139,29 @@ export function initScene(
       rig.toScale = part.scale;
       rig.bob = cast.bob;
     }
-    // grounding shadow follows the tableau's center of mass
-    const cx = mobile ? 0 : 4.1;
+    // grounding shadow follows the tableau's center of mass; on mobile it
+    // stays small and light under the tools — never a full-width gray wash
+    const cx = mobile ? 0.55 : 4.1;
     ground.position.x = cx;
     shadowCatcher.position.x = cx;
-    const s = mobile ? 7 : 12;
-    ground.scale.set(s, s * 0.62, 1);
+    if (mobile) {
+      ground.scale.set(5, 3.1, 1);
+      ground.position.z = -0.6;
+      groundMaterial.opacity = 0.34;
+    } else {
+      ground.scale.set(12, 12 * 0.62, 1);
+      ground.position.z = 0;
+      groundMaterial.opacity = LIGHTING.contactShadow.opacity;
+    }
   };
   applyLayout();
 
   // ---- the seal ------------------------------------------------------------
-  const badgeTex = new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}badge.png`);
+  const badgeTex = await loadBoostedTexture(`${import.meta.env.BASE_URL}badge.png`).catch(() =>
+    new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}badge.png`),
+  );
   badgeTex.colorSpace = THREE.SRGBColorSpace;
-  badgeTex.anisotropy = rh.renderer.capabilities.getMaxAnisotropy();
+  badgeTex.anisotropy = Math.min(rh.renderer.capabilities.getMaxAnisotropy(), 8);
   const seal = buildSeal(mats, badgeTex);
   seal.group.userData.isTool = true;
   seal.group.scale.setScalar(0.0001);
@@ -286,8 +296,10 @@ export function initScene(
       seal.print.scale.setScalar(Math.max(stampT, 0.0001));
     }
 
-    // grounding shadow fades with the tableau
-    groundMaterial.opacity = LIGHTING.contactShadow.opacity * tableauFade * (0.35 + 0.65 * (1 - partT));
+    // grounding shadow fades with the tableau (mobile keeps its lighter
+    // touch from applyLayout — the per-frame fade must not stomp it)
+    const shadowBase = LIGHTING.contactShadow.opacity * (mobile ? 0.68 : 1);
+    groundMaterial.opacity = shadowBase * tableauFade * (0.35 + 0.65 * (1 - partT));
   };
 
   const frame = () => {
@@ -428,6 +440,30 @@ export function initScene(
             return [Math.round(((p.x + 1) / 2) * window.innerWidth), Math.round(((1 - p.y) / 2) * window.innerHeight)];
           })(),
         })),
+      debugSeal: () => {
+        const p = seal.group.position.clone().project(camera);
+        return {
+          pos: seal.group.position.toArray(),
+          scale: seal.group.scale.x,
+          screen: [Math.round(((p.x + 1) / 2) * window.innerWidth), Math.round(((1 - p.y) / 2) * window.innerHeight)],
+          visible: seal.group.visible,
+          cam: { pos: camera.position.toArray(), fov: camera.fov, aspect: camera.aspect, hero: heroProgress },
+          dock: (() => {
+            const d = opts.anchors.sealDock;
+            if (!d) return null;
+            const r = d.getBoundingClientRect();
+            const w = new THREE.Vector3();
+            resolveDock(w);
+            const pp = w.clone().project(camera);
+            return {
+              rect: [Math.round(r.top), Math.round(r.left + r.width / 2)],
+              world: w.toArray(),
+              reproject: [Math.round(((pp.x + 1) / 2) * window.innerWidth), Math.round(((1 - pp.y) / 2) * window.innerHeight)],
+              running,
+            };
+          })(),
+        };
+      },
       heroProgress: () => heroProgress,
       reprise: () => reprise,
     };

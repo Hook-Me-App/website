@@ -183,11 +183,12 @@ export function buildSeal(
   }
   const faceMat = new THREE.MeshPhysicalMaterial({
     map: badgeTex,
-    roughness: 0.36,
+    roughness: 0.4,
     metalness: 0.05,
-    clearcoat: 0.7,
+    clearcoat: 0.55,
     clearcoatRoughness: 0.18,
-    envMapIntensity: 1.25,
+    // modest env: the enamel must read as *printed color*, not a mirror
+    envMapIntensity: 0.42,
   });
 
   // front + back faces (mirrored, like a struck coin) in one print group —

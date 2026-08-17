@@ -799,6 +799,13 @@ footer > .container {
 @media (max-width: 56rem) {
   .nav-links, .nav-cta { display: none; }
   .nav-toggle { display: flex; margin-left: auto; }
+  /* shorter chase on phones: same beats, less thumb-miles */
+  .hero-track { height: 240vh; }
+  /* lean hero stack from the top; the 3D tools own the bottom third */
+  .hero-content { justify-content: flex-start; padding-top: 11vh; gap: 1.05rem; }
+  .hero-content h1 { max-width: 30rem; font-size: clamp(2.05rem, 8vw, 2.55rem); }
+  .hero-content .sub { font-size: 1rem; line-height: 1.55; }
+  .trust-chips { display: none; }
   .steps { grid-template-columns: 1fr; gap: 1.8rem; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.6rem 1.2rem; }
   .vs-grid, .pros-grid, .cards-grid { grid-template-columns: 1fr; }
@@ -806,12 +813,13 @@ footer > .container {
   .seal-col { min-height: 200px; order: -1; }
   .field-row { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .hero-content { justify-content: flex-start; padding-top: 22vh; }
-  .hero-content h1 { max-width: 30rem; }
+  .footer nav a, .footer-grid > div > a { padding-block: 0.3rem; }
 }
 @media (max-width: 34rem) {
   .cards-grid, .footer-grid { grid-template-columns: 1fr; }
-  .cta-row .btn { width: 100%; }
+  .cta-row { gap: 0.6rem; }
+  .cta-row .btn { width: 100%; padding: 0.78rem 1.2rem; }
+  .eyebrow { font-size: 0.78rem; }
   .scroll-hint { display: none; }
   .stat { padding-left: 1rem; }
 }
