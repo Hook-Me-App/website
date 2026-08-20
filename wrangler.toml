@@ -2,3 +2,8 @@
 name = "hookme-site"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-08-08"
+
+# Local dev only — production bindings live on the Pages project (dashboard/API).
+[[kv_namespaces]]
+binding = "WAITLIST_KV"
+id = "92a60e21ccb0484e95354a6f53fe9d32"

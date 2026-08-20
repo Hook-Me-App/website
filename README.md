@@ -63,7 +63,41 @@ Cloudflare Pages action. To enable it, add two repo secrets:
 
 Without the token, the workflow is skipped — manual `wrangler pages deploy` still works.
 
-### Pages Functions (waitlist form)
+### Pages Functions (waitlist + admin)
 
-`functions/api/waitlist.ts` is a stub endpoint the waitlist form posts to. Wire it to KV or
-an email/CRM as you prefer; the form has a `mailto:` fallback for MVP.
+`functions/api/waitlist.ts` handles signups: **Turnstile verify → per-IP throttle →
+email dedupe → KV write** (key = email, so re-subscribes are free to detect).
+The widget renders on the form via `src/waitlist.ts` (sitekey is public; the
+secret lives server-side).
+
+```bash
+# Local dev (test keys already in .dev.vars; dummy token always passes):
+npm run build
+wrangler pages dev dist
+curl -X POST localhost:8788/api/waitlist -H 'Content-Type: application/json' \
+  -d '{"name":"T","email":"t@example.com","turnstileToken":"XXXX.DUMMY.TOKEN.XXXX"}'
+```
+
+**Production secrets + bindings** (set once on the Pages project, not in git):
+
+| Name | Where | Value |
+| --- | --- | --- |
+| `WAITLIST_KV` | binding | KV namespace `hookme-waitlist` (id in `wrangler.toml`) |
+| `TURNSTILE_SECRET` | secret | widget secret from dash.cloudflare.com → Turnstile |
+| `WAITLIST_ADMIN_TOKEN` | secret | a long random string you generate |
+
+```bash
+wrangler pages secret put TURNSTILE_SECRET
+wrangler pages secret put WAITLIST_ADMIN_TOKEN
+```
+
+**View/export signups** (bearer-token protected):
+
+```bash
+curl -H "Authorization: Bearer \$WAITLIST_ADMIN_TOKEN" \
+  https://hookme-site.pages.dev/api/waitlist/admin
+curl -H "Authorization: Bearer \$WAITLIST_ADMIN_TOKEN" \
+  'https://hookme-site.pages.dev/api/waitlist/admin?format=csv'
+```
+
+The old `mailto:` fallback still shows only when the endpoint itself is unreachable.

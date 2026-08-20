@@ -25,3 +25,13 @@ dist-ssr
 
 # local agent credential/plugin state (contains account + vault refs)
 .op
+
+# wrangler / Cloudflare local state
+.wrangler
+.dev.vars
+.dev.vars.*
+
+# Vite env files (keep the example as the template)
+.env
+.env.*
+!.env.example

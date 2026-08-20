@@ -401,6 +401,8 @@
                 </select>
               </label>
             </div>
+            <div class="turnstile-wrap" id="turnstile-widget"></div>
+            <p class="form-error" id="waitlist-error" role="alert" hidden></p>
             <button class="btn btn-primary" data-magnetic type="submit">Join the waitlist</button>
           </form>
 
@@ -541,5 +543,6 @@
     </footer>
 
     <script type="module" src="/src/main.ts"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   </body>
 </html>

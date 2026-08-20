@@ -649,6 +649,13 @@ footer > .container {
 .waitlist-form select { appearance: none; }
 .waitlist-form .btn { justify-self: start; }
 .waitlist-form .btn[disabled] { opacity: 0.6; cursor: wait; }
+.turnstile-wrap { justify-self: start; min-height: 65px; }
+.form-error {
+  margin-top: -0.4rem;
+  color: var(--terracotta-deep);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
 
 .shake { animation: shake 0.45s var(--ease-spring); }
 @keyframes shake {
