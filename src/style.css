@@ -42,6 +42,9 @@
   box-sizing: border-box;
 }
 
+/* author-side override: class display rules must not defeat the hidden attr */
+[hidden] { display: none !important; }
+
 html {
   scroll-behavior: smooth;
 }
@@ -301,7 +304,7 @@ footer > .container {
   position: relative;
   z-index: 3;
 }
-.hero-track { height: 300vh; position: relative; }
+.hero-track { height: 200vh; position: relative; }
 .webgl-fallback .hero-track { height: 100vh; }
 .webgl-fallback .webgl-stage { position: absolute; height: 100vh; }
 .hero-sticky {
@@ -736,7 +739,7 @@ footer > .container {
   position: relative;
   background: var(--indigo);
   color: #f3f0ea;
-  padding: 4.5rem 0 0;
+  padding: 4.5rem 0 2rem;
   overflow: clip;
 }
 .footer h4 {
@@ -777,16 +780,16 @@ footer > .container {
   font-optical-sizing: auto;
   font-weight: 560;
   font-size: clamp(4.5rem, 16vw, 13rem);
-  line-height: 0.78;
+  line-height: 0.92;
   letter-spacing: -0.02em;
   text-align: center;
   color: rgba(252, 249, 242, 0.07);
-  transform: translateY(44%);
+  transform: translateY(14%);
   transition: transform 1.4s var(--ease-out);
   user-select: none;
   white-space: nowrap;
 }
-.footer-wordmark.in { transform: translateY(24%); }
+.footer-wordmark.in { transform: translateY(0); }
 
 /* ---------------- reveals ---------------- */
 .reveal {
@@ -807,7 +810,7 @@ footer > .container {
   .nav-links, .nav-cta { display: none; }
   .nav-toggle { display: flex; margin-left: auto; }
   /* shorter chase on phones: same beats, less thumb-miles */
-  .hero-track { height: 240vh; }
+  .hero-track { height: 180vh; }
   /* lean hero stack from the top; the 3D tools own the bottom third */
   .hero-content { justify-content: flex-start; padding-top: 11vh; gap: 1.05rem; }
   .hero-content h1 { max-width: 30rem; font-size: clamp(2.05rem, 8vw, 2.55rem); }
@@ -842,6 +845,6 @@ footer > .container {
   .reveal { opacity: 1; transform: none; }
   .scroll-hint i { animation: none; }
   .hero-track { height: 100vh; }
-  .footer-wordmark { transform: translateY(24%); }
+  .footer-wordmark { transform: translateY(0); }
   .seal-caption { opacity: 1; transform: none; }
 }

@@ -139,8 +139,8 @@ export const SEAL = {
 } as const;
 
 export const MOTION = {
-  scrubSmoothing: 0.8,
-  lenisDuration: 1.15,
+  scrubSmoothing: 0.3,
+  lenisDuration: 1.0,
   hoverSpring: { stiffness: 200, damping: 18 },
   copyFadeStart: 0.05,
   copyFadeEnd: 0.55, // hero progress where hero copy is fully gone
