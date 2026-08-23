@@ -1,13 +1,17 @@
 // Cloudflare Pages Function — waitlist signup.
 // Flow: Turnstile verify → per-IP throttle → email dedupe → KV write.
 // KV is keyed by (lowercased) email: free dedupe + trivial export via
-// /api/waitlist/admin.
+// /api/waitlist/admin. Clickwrap consent (consent + termsVersion) is required
+// and is logged alongside the entry.
 
 interface WaitlistBody {
   name?: string;
   email?: string;
   neighborhood?: string;
   turnstileToken?: string;
+  consent?: boolean;
+  termsVersion?: string;
+  consentAt?: string;
 }
 
 interface Env {
@@ -50,6 +54,12 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json({ error: "Valid email required" }, { status: 400 });
   }
+  if (!name) {
+    return Response.json({ error: "Name required" }, { status: 400 });
+  }
+  if (body.consent !== true) {
+    return Response.json({ error: "You must agree to the Terms and Privacy Policy." }, { status: 400 });
+  }
 
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
 
@@ -78,6 +88,8 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   // 4) Store (no TTL — waitlist entries live until exported)
+  // Records clickwrap acceptance so the Terms are enforceable and the Privacy
+  // notice-at-collection is documented.
   await env.WAITLIST_KV.put(
     email,
     JSON.stringify({
@@ -85,9 +97,13 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
       email,
       neighborhood: body.neighborhood?.trim() ?? "",
       createdAt: new Date().toISOString(),
+      consent: true,
+      termsVersion: body.termsVersion ?? "1.0",
+      consentAt: body.consentAt ?? new Date().toISOString(),
+      ip,
     }),
   );
-  console.log("waitlist-signup", JSON.stringify({ name, email, neighborhood: body.neighborhood }));
+  console.log("waitlist-signup", JSON.stringify({ name, email, neighborhood: body.neighborhood, termsVersion: body.termsVersion }));
 
   return Response.json({ ok: true, message: "You're on the list. See you in Chicago!" });
 };

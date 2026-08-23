@@ -32,11 +32,16 @@
         margin-bottom: 2rem; font-size: 0.92rem; color: var(--muted);
       }
       h2 { font-size: 1.25rem; margin: 2rem 0 0.6rem; color: var(--indigo); }
+      h3 { font-size: 1.05rem; margin: 1.4rem 0 0.4rem; color: var(--indigo); }
       p, li { color: var(--muted); }
-      ul { padding-left: 1.4rem; margin: 0.5rem 0; }
+      ul, ol { padding-left: 1.4rem; margin: 0.5rem 0; }
       li { margin: 0.35rem 0; }
       a { color: var(--terracotta); }
-      .back { margin-bottom: 1.5rem; font-size: 0.92rem; }
+      table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+      th, td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+      th { background: var(--card); color: var(--indigo); font-weight: 600; }
+      td { color: var(--muted); }
+      code { background: #f0eee7; padding: 0.15rem 0.35rem; border-radius: 0.3rem; font-size: 0.9em; }
     </style>
   </head>
   <body>
@@ -44,104 +49,178 @@
       <div class="wrap">
         <a href="/">← HookMeApp</a>
         <h1>Privacy Policy</h1>
-        <p class="meta">Last updated: August 20, 2026</p>
+        <p class="meta">Last updated: August 20, 2026 · Effective: August 20, 2026</p>
       </div>
     </header>
     <main>
       <div class="draft">
-        <strong>Draft — pending legal review.</strong> This document was written from the product's
-        actual data flow. Have counsel review it before go-live.
+        <strong>Draft — pending legal review.</strong> This policy was written from the product's
+        actual data flow (waitlist form → Cloudflare Turnstile → Cloudflare KV). Have Delaware
+        counsel review it for CCPA/CPRA, Illinois, and Delaware requirements before you point
+        <code>hookmeapp.com</code> at this site.
       </div>
 
       <p>
-        HookMeApp, Inc. (“HookMeApp,” “we,” “us”) operates hookmeapp.com. This policy explains
-        what personal information we collect, why, and the choices you have about it.
+        HookMeApp, Inc. ("HookMeApp," "we," "us") is a Delaware corporation. We operate
+        <a href="https://hookmeapp.com">hookmeapp.com</a> (the "Site"). This Privacy Policy
+        explains what personal information we collect, the categories and sources under California
+        law, why we collect it, how we use and disclose it, how long we keep it, and the rights you
+        have. It covers the Site as it exists today — a pre-launch waitlist for our Chicago launch.
+        It does not yet cover booking, payments, or pro profiles, which will be added before launch
+        and will require an updated policy.
       </p>
 
-      <h2>1. What we collect</h2>
-      <p>When you join the waitlist, we collect:</p>
-      <ul>
-        <li><strong>Name</strong> — to address you in emails.</li>
-        <li><strong>Email address</strong> — to notify you when we launch in your area.</li>
-        <li><strong>Neighborhood</strong> (optional) — to prioritize which Chicago areas open first.</li>
-      </ul>
+      <h2>1. Information we collect</h2>
       <p>
-        To keep the form free of bots, Cloudflare Turnstile runs a security check. Cloudflare may
-        set a <code>cf_clearance</code> cookie during that check; the check also uses your IP
-        address and a one-time token, processed server-side. We do not use that data for anything
-        other than bot detection.
+        We collect only what you type into the waitlist form, plus the limited technical data
+        Cloudflare needs to tell a human from a bot and to throttle abuse. In the 12 months
+        preceding the Last Updated date, we have collected the following categories of personal
+        information as defined in Cal. Civ. Code § 1798.140(v)(1):
       </p>
 
-      <h2>2. How we use it</h2>
-      <ul>
-        <li>Maintain the waitlist and send launch notifications.</li>
-        <li>Prevent spam, abuse, and duplicate signups.</li>
-        <li>Operate and improve the site.</li>
-      </ul>
-      <p>We do not sell your personal information. We do not use it for advertising.</p>
+      <table>
+        <thead>
+          <tr><th>Category (CCPA label)</th><th>What it is here</th><th>Collected?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A. Identifiers</td><td>Name, email address, IP address</td><td>Yes</td></tr>
+          <tr><td>F. Internet / network activity</td><td>IP address, Turnstile token, rate-limit counters (<code>rl:{ip}:{hour}</code>)</td><td>Yes — from Turnstile + anti-abuse throttle</td></tr>
+          <tr><td>Other information you provide</td><td>Neighborhood (optional free-text/select)</td><td>Yes, if you provide it</td></tr>
+          <tr><td>B–E, G–K, and sensitive PI (<nobr>§ 1798.140(ae)</nobr>)</td><td>Commercial, biometric, geolocation, professional, education, inferences, SSN, precise location, etc.</td><td>No — we do not collect these</td></tr>
+        </tbody>
+      </table>
 
-      <h2>3. Where it is stored</h2>
       <p>
-        Signup data is stored in Cloudflare KV, a database on Cloudflare, Inc. infrastructure in
-        the United States. Access is limited to HookMeApp admins via an authenticated endpoint.
-        Cloudflare (Turnstile and KV) processes this data as our service provider.
+        Turnstile adds one more data point at submit time: a one-time Turnstile token and your IP
+        address, sent server-side to <code>https://challenges.cloudflare.com/turnstile/v0/siteverify</code>
+        to verify you are human. Cloudflare may use cookies or local storage (e.g.,
+        <code>_cfTurnstile*</code>) to remember that you passed the check. See
+        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's Privacy Policy</a>.
+        We do not use Turnstile data for advertising.
       </p>
 
-      <h2>4. Sharing and disclosure</h2>
-      <p>We do not sell, rent, or share your personal information with third parties for their own
-      marketing. We disclose it only:</p>
+      <h2>2. Sources</h2>
       <ul>
-        <li>To service providers (Cloudflare) who process it on our behalf.</li>
-        <li>If required by law, court order, or to protect rights and safety.</li>
+        <li><strong>Directly from you</strong> — the waitlist form (name, email, neighborhood, and your agreement to these terms).</li>
+        <li><strong>Automatically</strong> — Cloudflare Turnstile and our Pages Function read your IP address (<code>CF-Connecting-IP</code>) to verify the bot check and to enforce a per-IP rate limit.</li>
       </ul>
 
-      <h2>5. Retention</h2>
+      <h2>3. Why we collect it — business and commercial purposes</h2>
+      <ul>
+        <li>Maintain the waitlist and notify you when we open your neighborhood (founding-neighbor badge).</li>
+        <li>Prevent spam, abuse, and duplicate signups — throttle by IP and dedupe by email.</li>
+        <li>Operate, secure, and improve the Site.</li>
+        <li>Comply with law and enforce our Terms.</li>
+      </ul>
+      <p>We do not use waitlist information for cross-context behavioral advertising or profiling.</p>
+
+      <h2>4. Selling, sharing, and disclosing — preceding 12 months</h2>
+      <p><strong>We do not sell or share your personal information.</strong></p>
+      <ul>
+        <li><strong>Sale/share (Cal. Civ. Code § 1798.140(ah)/(ah)(2)):</strong> In the 12 months preceding the Last Updated date, we have not sold or shared personal information, as those terms are defined by the CCPA. We have no actual knowledge that we sell or share the personal information of consumers under 16 years of age.</li>
+        <li><strong>Disclosed for a business purpose</strong> <nobr>(§ 1798.140(ah)(1))</nobr>: In the same 12-month period, we disclosed Identifiers and Internet/network activity to <strong>Cloudflare, Inc.</strong> as a service provider / contractor to provide bot protection (Turnstile) and data storage (KV). The business purpose is operating the waitlist and securing the Site.</li>
+        <li><strong>Categories disclosed to Cloudflare:</strong> Identifiers (name, email, IP) and Internet/network activity (IP, Turnstile token, rate-limit counters).</li>
+      </ul>
+      <p>We do not disclose personal information to any other third party except as described in § 10.</p>
+
+      <h2>5. Sensitive personal information</h2>
       <p>
-        We keep waitlist entries until you ask us to delete them, or until we export and clear the
-        list as we prepare for launch. You can ask us to remove you at any time.
+        We do not collect sensitive personal information as defined in § 1798.140(ae) (such as
+        government IDs, financial account + credentials, precise geolocation, racial/ethnic origin,
+        or contents of communications). We therefore do not use or disclose sensitive PI for purposes
+        beyond those permitted in 11 CCR § 7027(m), and there is no right to limit to exercise.
       </p>
 
-      <h2>6. Your rights</h2>
+      <h2>6. Retention</h2>
+      <ul>
+        <li><strong>Waitlist entries</strong> (name, email, neighborhood, <code>createdAt</code>, consent timestamp/version) — stored in Cloudflare KV with no automatic expiry, until you ask us to delete them, until we export and clear the list around launch, or until we delete them to comply with law. Email is the key; lowercased.</li>
+        <li><strong>Rate-limit counters</strong> (<code>rl:{ip}:{hour}</code>) — stored in the same KV namespace, auto-expire after 2 hours (<code>expirationTtl: 7200</code>).</li>
+        <li><strong>Turnstile verification</strong> — the token is single-use and 5-minute-lived; we do not store it after the <code>siteverify</code> call.</li>
+      </ul>
+
+      <h2>7. Your rights</h2>
       <p>Depending on where you live, you may have the right to:</p>
       <ul>
-        <li>Know what personal information we hold about you.</li>
-        <li>Correct inaccurate information.</li>
-        <li>Delete your information.</li>
-        <li>Receive a copy of your information.</li>
+        <li><strong>Know</strong> — what categories and specific pieces of PI we have collected, sources, purposes, and third parties.</li>
+        <li><strong>Delete</strong> — ask us to delete PI we collected from you, subject to exceptions (e.g., security, legal compliance).</li>
+        <li><strong>Correct</strong> — ask us to correct inaccurate PI we maintain.</li>
+        <li><strong>Opt out of sale/share</strong> — where applicable. Because we do not sell or share PI, there is no sale/share to opt out of. We describe how to signal this below anyway.</li>
+        <li><strong>Limit use/disclosure of sensitive PI</strong> — not applicable because we do not collect or use sensitive PI beyond § 7027(m).</li>
+        <li><strong>Non-discrimination / non-retaliation</strong> — we will not discriminate or retaliate against you for exercising CCPA rights, including if you are an employee, applicant, or contractor exercising them.</li>
       </ul>
       <p>
-        We do not sell or share personal information (as defined by the California Consumer Privacy
-        Act), so there is no opt-out to exercise. We do not discriminate against anyone who
-        exercises these rights. To make a request, email
-        <a href="mailto:admin@hookmeapp.com">admin@hookmeapp.com</a>. We verify requests by
-        matching the request to the email address on the waitlist entry.
+        California residents also have the right to use an <strong>authorized agent</strong> (see § 8). If we deny a request in whole or part, you may appeal by replying to our response.
       </p>
 
-      <h2>7. Cookies and tracking</h2>
+      <h2>8. How to exercise your rights</h2>
+      <h3>Methods</h3>
       <p>
-        We run no analytics and no advertising trackers. The only cookie is Cloudflare's security
-        cookie from the Turnstile bot check. We honor browser “Do Not Track” and Global Privacy
-        Control signals; because we do not sell or share data, they change nothing about how we
-        treat it.
+        Email <a href="mailto:admin@hookmeapp.com">admin@hookmeapp.com</a> from the address on the waitlist entry.
+        Put "Privacy Request — [Know / Delete / Correct]" in the subject and include the email address you used to sign up.
+      </p>
+      <h3>Verification</h3>
+      <p>
+        We verify by matching the email address in your request to the lowercased email key in KV. If we cannot verify, we will explain why and may ask for one additional piece of information you provided (e.g., name or neighborhood) to confirm control of the address. We do not require you to create an account.
+      </p>
+      <h3>Authorized agents</h3>
+      <p>
+        An authorized agent may submit a request on your behalf by emailing from their own address and attaching (a) your signed written permission naming the agent and (b) proof of the agent's authority. We may still contact you directly to verify.
+      </p>
+      <h3>What to expect</h3>
+      <p>
+        We will confirm receipt within 10 business days and respond within 45 days (with a possible 45-day extension where permitted, which we will tell you about). There is no fee unless a request is manifestly unfounded or excessive.
+      </p>
+      <h3>Contact for questions</h3>
+      <p>
+        Same address as above — <a href="mailto:admin@hookmeapp.com">admin@hookmeapp.com</a> (the channel through which we primarily interact with consumers). You can also call
+        <a href="tel:+17738881177">+1 773 888 1177</a>.
       </p>
 
-      <h2>8. Children</h2>
+      <h2>9. Opt-out preference signals (GPC) and Do Not Track</h2>
       <p>
-        The site is not directed at anyone under 16, and we do not knowingly collect personal
-        information from children.
+        We do not sell or share personal information for cross-context behavioral advertising, so an opt-out preference signal (such as Global Privacy Control) has no sale/share to suppress. We treat a GPC signal as a valid request to opt out of any future sale/share and we process it in a frictionless manner — it applies to the browser/device sending the signal. We also honor Do Not Track; because we run no advertising trackers, DNT changes nothing about how we treat waitlist data.
       </p>
 
-      <h2>9. Changes</h2>
+      <h2>10. Cookies and tracking</h2>
       <p>
-        We may update this policy. The “Last updated” date above reflects the latest version.
-        Material changes will be posted here.
+        We run no analytics and no advertising trackers of our own. The only storage set on the waitlist page is from Cloudflare Turnstile (cookies/local storage such as <code>_cfTurnstile*</code>) to remember that you passed the bot check. Turnstile is governed by Cloudflare's privacy policy above. No other cookies are set by the Site today.
       </p>
 
-      <h2>10. Contact</h2>
+      <h2>11. Who we share with — and who we do not</h2>
+      <p>We disclose PI only to:</p>
+      <ul>
+        <li><strong>Service providers / contractors:</strong> Cloudflare, Inc. (Turnstile bot protection; KV storage). Bound by contract to use the data only to provide the service.</li>
+        <li><strong>Legal/safety:</strong> if required by law, court order, subpoena, or to protect rights, safety, or the integrity of the Site.</li>
+        <li><strong>Business transfer:</strong> if HookMeApp is involved in a merger, acquisition, or asset sale, we will notify you before your PI is transferred and becomes subject to a different policy.</li>
+      </ul>
+
+      <h2>12. Security and international transfers</h2>
       <p>
-        HookMeApp, Inc. (Delaware)<br />
-        <a href="mailto:admin@hookmeapp.com">admin@hookmeapp.com</a><br />
-        <a href="tel:+17738881177">+1 773 888 1177</a>
+        We use reasonable administrative, technical, and physical safeguards — including Cloudflare's infrastructure controls and a bearer-token-gated admin endpoint for exports. No system is perfectly secure. Data is stored in the United States on Cloudflare's network; if you access the Site from outside the U.S., you consent to that transfer and processing.
+      </p>
+
+      <h2>13. Children</h2>
+      <p>
+        The Site is not directed to children under 16, and we do not knowingly collect PI from children. We have no actual knowledge that we sell or share PI of consumers under 16, and we do not knowingly sell or share it. If you believe a child has submitted PI, contact us and we will delete it.
+      </p>
+
+      <h2>14. Changes to this policy</h2>
+      <p>
+        We may update this policy. We will post the updated version here and revise the Last Updated date. Material changes that affect waitlist data will be notified by email to the address you provided, where required by law. Continued use after changes means you accept the updated policy.
+      </p>
+
+      <h2>15. Metrics (11 CCR § 7102)</h2>
+      <p>
+        We are not currently subject to the CCPA data-broker / large-processor metrics reporting in § 7102 (we handle far fewer than 10 million California consumer records). If that changes, we will publish the required metrics or a link to them here.
+      </p>
+
+      <h2>16. Contact</h2>
+      <p>
+        HookMeApp, Inc. — Delaware corporation<br />
+        Email: <a href="mailto:admin@hookmeapp.com">admin@hookmeapp.com</a><br />
+        Phone: <a href="tel:+17738881177">+1 773 888 1177</a><br />
+        Mail: contact us by email for our registered-agent mailing address.<br />
+        For privacy requests, use the subject line "Privacy Request" so we can route it quickly.
       </p>
     </main>
   </body>

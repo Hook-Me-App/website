@@ -653,6 +653,20 @@ footer > .container {
 .waitlist-form .btn { justify-self: start; }
 .waitlist-form .btn[disabled] { opacity: 0.6; cursor: wait; }
 .turnstile-wrap { justify-self: start; min-height: 65px; }
+.consent-row {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  font-size: 0.85rem; line-height: 1.5; color: var(--muted);
+  cursor: pointer;
+}
+.consent-row input[type="checkbox"] {
+  margin-top: 0.2rem; width: 1rem; height: 1rem; flex-shrink: 0;
+  accent-color: var(--indigo);
+}
+.consent-row a { color: var(--terracotta-deep); text-decoration: underline; text-underline-offset: 2px; }
+.consent-row a:hover { color: var(--terracotta); }
+.form-notice {
+  margin-top: -0.2rem; font-size: 0.8rem; line-height: 1.5; color: var(--muted);
+}
 .form-error {
   margin-top: -0.4rem;
   color: var(--terracotta-deep);

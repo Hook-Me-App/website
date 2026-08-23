@@ -2,6 +2,8 @@
 // Graceful mailto fallback only when the endpoint itself is unreachable
 // (e.g. local dev without the function); server-side rejections (captcha,
 // rate limit, duplicate) show inline messages instead.
+// Clickwrap: the consent checkbox must be checked; the acceptance timestamp
+// and version are sent and recorded alongside the KV entry.
 
 declare global {
   interface Window {
@@ -20,6 +22,7 @@ declare global {
 
 // Public by design (like a Google Maps key) — the secret lives server-side.
 const TURNSTILE_SITEKEY = "0x4AAAAAAESJuWLtHNYQYxGw";
+const TERMS_VERSION = "1.0";
 
 export function initWaitlist(): void {
   const form = document.getElementById("waitlist-form") as HTMLFormElement | null;
@@ -33,6 +36,7 @@ export function initWaitlist(): void {
   const emailInput = form.querySelector<HTMLInputElement>("#wl-email");
   const nameInput = form.querySelector<HTMLInputElement>("#wl-name");
   const neighborhoodSelect = form.querySelector<HTMLSelectElement>("#wl-neighborhood");
+  const consentInput = form.querySelector<HTMLInputElement>("#wl-consent");
 
   let widgetId: string | null = null;
   let turnstileToken = "";
@@ -80,10 +84,18 @@ export function initWaitlist(): void {
     const name = nameInput?.value.trim() ?? "";
     const email = emailInput?.value.trim() ?? "";
     const neighborhood = neighborhoodSelect?.value.trim() ?? "";
+    const consent = consentInput?.checked ?? false;
 
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       form.classList.add("shake");
       (name ? emailInput : nameInput)?.focus();
+      return;
+    }
+
+    if (!consent) {
+      form.classList.add("shake");
+      showError("Please agree to the Terms and Privacy Policy to join the waitlist.");
+      consentInput?.focus();
       return;
     }
 
@@ -104,7 +116,15 @@ export function initWaitlist(): void {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, neighborhood, turnstileToken }),
+        body: JSON.stringify({
+          name,
+          email,
+          neighborhood,
+          turnstileToken,
+          consent: true,
+          termsVersion: TERMS_VERSION,
+          consentAt: new Date().toISOString(),
+        }),
         signal: controller.signal,
       });
       clearTimeout(timeout);
