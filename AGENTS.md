@@ -21,7 +21,7 @@ flowchart LR
   F2 --> K
 ```
 
-## Stack and layout
+## Stack, layout, and navigation map
 
 Vite 8, TypeScript 6, Three.js 0.185, GSAP, Lenis, Cloudflare Pages and Pages Functions. Node 22 in CI. No test runner.
 
